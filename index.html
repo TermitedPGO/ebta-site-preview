@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東灣台灣同鄉會 East Bay Taiwanese Association</title>
+<meta name="claude:search" content="A bilingual Chinese and English website design preview for a Taiwanese American community association. Visitors switch between home, events, membership, scholarship, about and giving pages, and toggle the language. Cream, deep green and gold styling with tile borders and plum blossoms, like a community nonprofit site.">
+<meta name="description" content="東灣台灣同鄉會,1973 年成立的 501(c)(3) 非營利組織。節慶聚會、生活講堂、228 紀念與獎學金。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --green:#1F5C46;--green-d:#163F31;--green-l:#E7EFE9;
+  --cream:#F8F3E8;--paper:#FFFDF8;--line:#E6DCC8;
+  --gold:#C9A24A;--gold-l:#F3E3B5;--brown:#8A5A2B;--rust:#B5642A;--plum:#E58FA0;
+  --ink:#2B2620;--muted:#6E6253;
+  --serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC",system-ui,sans-serif;
+  --r:14px;--wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:18px;line-height:1.75;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+h1,h2,h3{font-family:var(--serif);color:var(--green-d);line-height:1.3;margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+html[data-lang="zh"] [lang="en"]:not(.keep){display:none}
+html[data-lang="en"] [lang="zh-Hant"]:not(.keep){display:none}
+.tile{height:14px;background:url(img/tile_strip.png) repeat-x left center/auto 14px}
+
+/* 草稿條 */
+.draft{background:var(--ink);color:#F3E3B5;font-size:14px;text-align:center;padding:6px 12px;letter-spacing:.5px}
+
+/* 頁首 */
+header{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--green-d);flex-shrink:0}
+.brand img{width:40px;height:47px}
+.brand b{display:block;font-family:var(--serif);font-size:20px;line-height:1.2}
+.brand small{display:block;font-size:12px;color:var(--muted);letter-spacing:.3px;line-height:1.3}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{white-space:nowrap;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:17px}
+nav.main a:hover{background:var(--green-l)}
+nav.main a.on{color:var(--green);background:var(--green-l)}
+.tools{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{white-space:nowrap;border:0;background:none;padding:7px 12px;font:500 15px var(--sans);color:var(--muted);cursor:pointer;min-height:40px}
+.lang button.on{background:var(--green);color:#fff}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;font:700 17px var(--sans);text-decoration:none;cursor:pointer;border:2px solid transparent;min-height:48px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(22,63,49,.18)}
+.btn-gold{background:var(--gold);color:var(--green-d)}
+.btn-green{background:var(--green);color:#fff}
+.btn-line{border-color:var(--green);color:var(--green);background:transparent}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.menu-btn{display:none;border:0;background:none;width:48px;height:48px;cursor:pointer}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--green-d);margin:5px auto;border-radius:2px}
+
+/* 首頁主視覺 */
+.hero{position:relative;min-height:620px;display:flex;align-items:flex-end;color:#fff;background:#163F31 url(img/hero.jpg) center 60%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,40,31,.88) 0%,rgba(14,40,31,.6) 45%,rgba(14,40,31,.05) 80%)}
+.hero .wrap{position:relative;width:100%;padding-top:90px;padding-bottom:90px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;letter-spacing:2px;color:var(--gold-l);font-weight:500}
+.eyebrow img{width:22px;height:22px}
+.hero h1{color:#fff;font-size:clamp(40px,6vw,68px);margin:14px 0 18px;max-width:640px;font-weight:900}
+.hero p{font-size:20px;max-width:560px;color:#F4EEE2;margin:0 0 30px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+
+/* 區塊 */
+section{padding:88px 0}
+.sec-head{margin-bottom:40px;max-width:720px}
+.sec-head .k{font-size:15px;letter-spacing:2px;color:var(--rust);font-weight:700;display:flex;align-items:center;gap:8px}
+.sec-head .k img{width:20px;height:20px}
+.sec-head h2{font-size:clamp(30px,3.6vw,42px);margin:8px 0 10px}
+.sec-head p{color:var(--muted);margin:0}
+.bg-cream{background:var(--cream)}
+.bg-green{background:var(--green-d);color:#F4EEE2}
+.bg-green h2,.bg-green h3{color:#fff}
+
+/* 下一場活動 */
+.next{margin-top:-70px;position:relative;z-index:2;padding:0}
+.next-card{background:#fff;border-radius:var(--r);box-shadow:0 18px 50px rgba(22,63,49,.16);display:grid;grid-template-columns:180px 1fr auto;overflow:hidden;border:1px solid var(--line)}
+.date{background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.date .m{font-size:16px;letter-spacing:2px;color:var(--gold-l)}
+.date .d{font:900 64px/1 var(--serif)}
+.date .w{font-size:15px;opacity:.85;margin-top:6px}
+.next-body{padding:28px 32px}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--rust);background:#FBEDE3;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.next-body h3{font-size:28px;margin-bottom:6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);font-size:17px}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+.next-act{display:flex;align-items:center;padding:28px 32px;border-left:1px solid var(--line)}
+
+/* 三件事 */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;position:relative}
+.pillar .n{font:900 15px var(--serif);color:var(--rust);letter-spacing:2px}
+.pillar h3{font-size:34px;margin:6px 0 4px}
+.pillar .en{color:var(--brown);font-size:16px;margin-bottom:14px}
+.pillar p{margin:0;color:var(--ink)}
+.pillar a{display:inline-block;margin-top:16px;font-weight:700;text-decoration:none}
+
+/* 活動列表 */
+.events{display:grid;gap:16px}
+.ev{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 24px}
+.ev .cal{text-align:center;border-right:1px solid var(--line);padding-right:20px}
+.ev .cal b{display:block;font:900 38px/1 var(--serif);color:var(--green)}
+.ev .cal small{color:var(--muted);font-size:14px}
+.ev h3{font-size:22px}
+.ev p{margin:2px 0 0;color:var(--muted);font-size:16px}
+.badge{font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.b-open{background:var(--green-l);color:var(--green)}
+.b-soon{background:#FBEDE3;color:var(--rust)}
+.b-done{background:#EFEAE0;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:24px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;font:500 16px var(--sans);cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* 一年行事曆 */
+.year{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.18)}
+.year div{padding:24px 20px 24px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.year b{display:block;font-family:var(--serif);color:var(--gold-l);font-size:18px}
+.year span{font-size:17px}
+
+/* 獎學金亮點 */
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.quote{font:700 clamp(24px,2.6vw,32px)/1.5 var(--serif);color:var(--green-d);border-left:4px solid var(--gold);padding-left:24px;margin:0 0 20px}
+.winner{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.winner .row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.winner .row:last-child{border:0}
+.winner b{font-family:var(--serif);font-size:20px;color:var(--green-d)}
+.winner small{color:var(--muted)}
+
+/* 加入 CTA 帶 */
+.band{background:var(--green) url(img/hero.jpg) center/cover;position:relative;color:#fff;text-align:center}
+.band::before{content:"";position:absolute;inset:0;background:rgba(22,63,49,.88)}
+.band .wrap{position:relative}
+.band h2{color:#fff;font-size:clamp(30px,4vw,46px);margin-bottom:12px}
+.band p{max-width:620px;margin:0 auto 28px;color:#F4EEE2;font-size:19px}
+.band .cta-row{justify-content:center}
+
+/* 會員方案 */
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:820px}
+.plan{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:34px}
+.plan.hl{border-color:var(--green);box-shadow:0 14px 40px rgba(22,63,49,.12)}
+.plan h3{font-size:24px}
+.plan .price{font:900 54px/1 var(--serif);color:var(--green);margin:16px 0 4px}
+.plan .price small{font:400 17px var(--sans);color:var(--muted)}
+.plan ul{padding:0;list-style:none;margin:18px 0 0}
+.plan li{padding:6px 0 6px 30px;position:relative}
+.plan li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s;margin-top:56px}
+.step{counter-increment:s;padding-top:18px;border-top:3px solid var(--gold)}
+.step::before{content:counter(s,decimal-leading-zero);font:900 28px var(--serif);color:var(--rust)}
+.step h3{font-size:22px;margin:4px 0 6px}
+.step p{margin:0;color:var(--muted)}
+.note{font-size:15px;color:var(--muted);margin-top:20px}
+
+/* 條件清單 */
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;padding:0;list-style:none;margin:0}
+.checks li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 52px;position:relative}
+.checks li::before{content:"";position:absolute;left:18px;top:20px;width:20px;height:20px;border-radius:50%;background:var(--green-l) url(img/plum_t.png) center/16px no-repeat}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px}
+.timeline div{padding:18px 16px 0 0;border-top:3px solid var(--green);position:relative}
+.timeline div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--paper)}
+.timeline b{display:block;font-family:var(--serif);color:var(--green-d)}
+.timeline span{color:var(--muted);font-size:16px}
+
+/* 關於 */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.fact b{display:block;font:900 46px/1.1 var(--serif);color:var(--green)}
+.fact span{color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.member{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.member small{display:block;color:var(--rust);font-weight:700;font-size:15px}
+.member b{display:block;font-family:var(--serif);font-size:22px;color:var(--green-d);margin-top:4px}
+.member span{color:var(--muted);font-size:15px}
+
+/* 捐款 */
+.give{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.give .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.give h3{font-size:22px;margin-bottom:8px}
+.give p{margin:0;color:var(--muted);font-size:17px}
+
+/* 頁尾 */
+footer{background:var(--green-d);color:#DCE6DF;padding:56px 0 30px;font-size:16px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{font-family:var(--serif);color:#fff;font-size:18px;margin:0 0 12px}
+footer a{color:#F3E3B5;text-decoration:none}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{padding:3px 0}
+.copy{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:20px;font-size:14px;color:#A9BDB2}
+
+/* 頁面切換 */
+.page{display:none}
+.page.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-hero{background:var(--cream);padding:64px 0 48px;border-bottom:1px solid var(--line)}
+.page-hero h1{font-size:clamp(34px,4.6vw,52px)}
+.page-hero p{color:var(--muted);max-width:640px;margin:10px 0 0;font-size:19px}
+.crumb{font-size:15px;color:var(--rust);font-weight:700;letter-spacing:1px}
+
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+@media (max-width:1180px){
+  nav.main{display:none}
+  .menu-btn{display:block}
+  .tools .btn{display:none}
+  .bar{gap:12px}
+  .tools{margin-left:auto}
+  nav.main.open{display:flex;position:absolute;top:100%;left:0;right:0;height:calc(100vh - 76px);overflow:auto;border-top:1px solid var(--line);background:var(--paper);flex-direction:column;padding:20px 24px;gap:6px;z-index:60}
+  nav.main.open a{font-size:22px;padding:16px 18px;border-radius:12px}
+}
+@media (max-width:980px){
+  .next-card{grid-template-columns:1fr}
+  .date{flex-direction:row;gap:14px;padding:16px}
+  .date .d{font-size:40px}
+  .next-act{border-left:0;border-top:1px solid var(--line);padding:20px 24px}
+  .pillars,.steps,.give,.facts{grid-template-columns:1fr}
+  .year{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;gap:32px}
+  .plans,.checks{grid-template-columns:1fr}
+  .board{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:24px}
+  .foot{grid-template-columns:1fr}
+  .ev{grid-template-columns:76px 1fr;gap:16px}
+  .ev .badge{grid-column:2;justify-self:start}
+  .ev .cal b{font-size:30px}
+  section{padding:64px 0}
+  .hero{min-height:560px}
+  .hero::before{background:linear-gradient(0deg,rgba(14,40,31,.92) 10%,rgba(14,40,31,.55) 60%,rgba(14,40,31,.2))}
+}
+@media (max-width:520px){
+  .brand small{display:none}
+  .brand b{font-size:18px}
+  .board{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="draft"><span lang="zh-Hant">網站設計範例，還沒上線，內容待理事會確認</span><span lang="en">Design preview, not live yet</span></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" data-go="home">
+      <img src="img/logo.png" alt="東灣台灣同鄉會標誌">
+      <span><b>東灣台灣同鄉會</b><small>East Bay Taiwanese Association</small></span>
+    </a>
+    <nav class="main" id="nav">
+      <a href="#home" data-go="home"><span lang="zh-Hant">首頁</span><span lang="en">Home</span></a>
+      <a href="#events" data-go="events"><span lang="zh-Hant">活動</span><span lang="en">Events</span></a>
+      <a href="#join" data-go="join"><span lang="zh-Hant">加入會員</span><span lang="en">Membership</span></a>
+      <a href="#scholarship" data-go="scholarship"><span lang="zh-Hant">獎學金</span><span lang="en">Scholarship</span></a>
+      <a href="#about" data-go="about"><span lang="zh-Hant">關於我們</span><span lang="en">About</span></a>
+      <a href="#give" data-go="give"><span lang="zh-Hant">捐款支持</span><span lang="en">Give</span></a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="語言 Language">
+        <button data-lang="zh" class="on">中文</button><button data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-green" href="#join" data-go="join"><span lang="zh-Hant">加入會員</span><span lang="en">Join</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="選單 Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 首頁 -->
+<div class="page on" id="p-home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><img src="img/plum_t.png" alt=""><span lang="zh-Hant">1973 年成立　501(c)(3) 非營利組織</span><span lang="en">SINCE 1973　501(c)(3) NONPROFIT</span></div>
+      <h1><span lang="zh-Hant">一個大家庭，<br>在東灣一起生活</span><span lang="en">One family,<br>here in the East Bay</span></h1>
+      <p><span lang="zh-Hant">節慶聚會、生活講堂、228 紀念與獎學金。長輩、年輕家庭、剛搬來的台灣朋友，都歡迎回家。</span><span lang="en">Festivals, practical talks, 228 remembrance and scholarships. Elders, young families and newcomers are all welcome home.</span></p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#events" data-go="events"><span lang="zh-Hant">看近期活動</span><span lang="en">Upcoming events</span></a>
+        <a class="btn btn-ghost" href="#join" data-go="join"><span lang="zh-Hant">加入會員</span><span lang="en">Become a member</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="next">
+    <div class="wrap">
+      <div class="next-card">
+        <div class="date"><span class="m">2027 · FEB</span><span class="d">27</span><span class="w"><span lang="zh-Hant">星期六</span><span lang="en">Saturday</span></span></div>
+        <div class="next-body">
+          <span class="tag"><span lang="zh-Hant">下一場活動</span><span lang="en">Next event</span></span>
+          <h3><span lang="zh-Hant">228 紀念「勇敢的選擇」</span><span lang="en">228 Memorial: Brave Choices</span></h3>
+          <div class="meta">
+            <span><span lang="zh-Hant">東灣場 2/27(六)、南灣場 2/28(日)</span><span lang="en">East Bay 2/27, South Bay 2/28</span></span>
+            <span><span lang="zh-Hant">大人場與親子場</span><span lang="en">Adult and family sessions</span></span>
+            <span><span lang="zh-Hant">地點與報名方式確定後公布</span><span lang="en">Venue and sign-up coming soon</span></span>
+          </div>
+        </div>
+        <div class="next-act"><a class="btn btn-line" href="#events" data-go="events"><span lang="zh-Hant">活動詳情</span><span lang="en">Details</span></a></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div class="k"><img src="img/plum_t.png" alt=""><span lang="zh-Hant">我們在做什麼</span><span lang="en">WHAT WE DO</span></div>
+        <h2><span lang="zh-Hant">陪伴、實用、發聲</span><span lang="en">Together, Useful, Speak Up</span></h2>
+        <p><span lang="zh-Hant">五十多年來，一任一任的會長、理事和義工，把這個家顧到今天。</span><span lang="en">For over fifty years, presidents, board members and volunteers have kept this home going.</span></p></div>
+      <div class="pillars">
+        <div class="pillar"><div class="n">01</div><h3><span lang="zh-Hant">陪伴</span><span lang="en">Together</span></h3><div class="en" lang="zh-Hant">Together</div>
+          <p><span lang="zh-Hant">年中聚會、中秋聚會、年會，三大場讓鄉親回家團聚；關懷理事陪伴長輩。</span><span lang="en">Mid-year, Moon Festival and Annual Meeting gatherings bring everyone home. Our Care director looks after our elders.</span></p>
+          <a href="#events" data-go="events"><span lang="zh-Hant">看活動 →</span><span lang="en">See events →</span></a></div>
+        <div class="pillar"><div class="n">02</div><h3><span lang="zh-Hant">實用</span><span lang="en">Useful</span></h3><div class="en" lang="zh-Hant">Useful</div>
+          <p><span lang="zh-Hant">東灣講堂請專業的人講稅務、信託、防詐騙，講義讓大家帶回家。</span><span lang="en">East Bay Talks bring in professionals on taxes, trusts and scam prevention, with handouts to take home.</span></p>
+          <a href="#events" data-go="events"><span lang="zh-Hant">看講堂 →</span><span lang="en">See talks →</span></a></div>
+        <div class="pillar"><div class="n">03</div><h3><span lang="zh-Hant">發聲</span><span lang="en">Speak Up</span></h3><div class="en" lang="zh-Hant">Speak Up</div>
+          <p><span lang="zh-Hant">228 紀念、UN for Taiwan、7/4 TEAM TAIWAN，讓更多人認識台灣。</span><span lang="en">228 Memorial, UN for Taiwan and the July 4th TEAM TAIWAN parade help more people know Taiwan.</span></p>
+          <a href="#about" data-go="about"><span lang="zh-Hant">認識我們 →</span><span lang="en">About us →</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-green">
+    <div class="wrap">
+      <div class="sec-head"><div class="k" style="color:var(--gold-l)"><span lang="zh-Hant">一年的活動</span><span lang="en">OUR YEAR</span></div>
+        <h2><span lang="zh-Hant">每個季節，都有回家的理由</span><span lang="en">A reason to come home, every season</span></h2></div>
+      <div class="year">
+        <div><b><span lang="zh-Hant">1 到 2 月</span><span lang="en">Jan to Feb</span></b><span lang="zh-Hant">新春活動、228 紀念</span><span lang="en">Lunar New Year, 228 Memorial</span></div>
+        <div><b><span lang="zh-Hant">5 到 6 月</span><span lang="en">May to Jun</span></b><span lang="zh-Hant">年中聚會、劉光道獎學金</span><span lang="en">Mid-year Gathering, Liu Scholarship</span></div>
+        <div><b><span lang="zh-Hant">7 到 9 月</span><span lang="en">Jul to Sep</span></b><span lang="zh-Hant">7/4 遊行、中秋聚會、UN for Taiwan</span><span lang="en">July 4th, Moon Festival, UN for Taiwan</span></div>
+        <div><b><span lang="zh-Hant">10 到 12 月</span><span lang="en">Oct to Dec</span></b><span lang="zh-Hant">東灣講堂、年會頒獎學金</span><span lang="en">Talks, Annual Meeting and Scholarship</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="sec-head" style="margin-bottom:24px"><div class="k"><img src="img/plum_t.png" alt=""><span lang="zh-Hant">EBTA 獎學金</span><span lang="en">EBTA SCHOLARSHIP</span></div>
+          <h2><span lang="zh-Hant">陪下一代，認識自己從哪裡來</span><span lang="en">Helping the next generation know where they come from</span></h2></div>
+        <p class="quote"><span lang="zh-Hant">讀一本台灣的書、做一百小時的志工，寫下自己的想法。</span><span lang="en">Read a book about Taiwan, serve 100 volunteer hours, and share your own reflection.</span></p>
+        <a class="btn btn-green" href="#scholarship" data-go="scholarship"><span lang="zh-Hant">申請資格與時程</span><span lang="en">Eligibility and timeline</span></a>
+      </div>
+      <div class="winner">
+        <div class="row"><div><small><span lang="zh-Hant">2026 得主</span><span lang="en">2026 Recipient</span></small><br><b>蔡嘉辰 Travis Tsai</b></div><small>College Park High School</small></div>
+        <div class="row"><div><small><span lang="zh-Hant">2025 得主</span><span lang="en">2025 Recipient</span></small><br><b>陳偉明 Kaden Chen</b></div><small></small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2><span lang="zh-Hant">這個家，需要你一起來</span><span lang="en">This home needs you</span></h2>
+      <p><span lang="zh-Hant">有空來參加，有力出點力。當會員、當義工、帶朋友來，都好。</span><span lang="en">Come when you can, help when you can. Join, volunteer, or bring a friend.</span></p>
+      <div class="cta-row"><a class="btn btn-gold" href="#join" data-go="join"><span lang="zh-Hant">加入會員</span><span lang="en">Become a member</span></a><a class="btn btn-ghost" href="#give" data-go="give"><span lang="zh-Hant">捐款支持</span><span lang="en">Give</span></a></div>
+    </div>
+  </section>
+</div>
+
+<!-- 活動 -->
+<div class="page" id="p-events">
+  <div class="page-hero"><div class="wrap"><div class="crumb"><span lang="zh-Hant">活動</span><span lang="en">EVENTS</span></div>
+    <h1><span lang="zh-Hant">活動與講堂</span><span lang="en">Events and Talks</span></h1>
+    <p><span lang="zh-Hant">每場活動前會寄會員信，附線上報名表。日期以會員信為準。</span><span lang="en">Members receive an email with a sign-up form before each event.</span></p></div></div>
+  <section><div class="wrap">
+    <div class="tabs" role="tablist"><button class="on" data-tab="up"><span lang="zh-Hant">近期活動</span><span lang="en">Upcoming</span></button><button data-tab="past"><span lang="zh-Hant">過去活動</span><span lang="en">Past</span></button></div>
+    <div class="events" data-list="up">
+      <div class="ev"><div class="cal"><b>2/27</b><small>2027 <span lang="zh-Hant">週六</span><span lang="en">Sat</span></small></div><div><h3><span lang="zh-Hant">228 紀念「勇敢的選擇」東灣場</span><span lang="en">228 Memorial: Brave Choices, East Bay</span></h3><p><span lang="zh-Hant">大人場與親子場，地點與報名方式確定後公布</span><span lang="en">Adult and family sessions. Venue coming soon</span></p></div><span class="badge b-soon"><span lang="zh-Hant">即將公布</span><span lang="en">Coming soon</span></span></div>
+      <div class="ev"><div class="cal"><b>2/28</b><small>2027 <span lang="zh-Hant">週日</span><span lang="en">Sun</span></small></div><div><h3><span lang="zh-Hant">228 紀念「勇敢的選擇」南灣場</span><span lang="en">228 Memorial: Brave Choices, South Bay</span></h3><p><span lang="zh-Hant">地點與報名方式確定後公布</span><span lang="en">Venue coming soon</span></p></div><span class="badge b-soon"><span lang="zh-Hant">即將公布</span><span lang="en">Coming soon</span></span></div>
+    </div>
+    <div class="events" data-list="past" hidden>
+      <div class="ev"><div class="cal"><b>12/12</b><small>2026</small></div><div><h3><span lang="zh-Hant">2026 年會</span><span lang="en">2026 Annual Meeting</span></h3><p><span lang="zh-Hant">東灣台灣基督教會，會務報告、交接、頒獎學金、才藝表演與摸彩</span><span lang="en">Reports, handover, scholarship, performances and raffle</span></p></div><span class="badge b-done"><span lang="zh-Hant">相簿整理中</span><span lang="en">Photos soon</span></span></div>
+      <div class="ev"><div class="cal"><b>11/15</b><small>2026</small></div><div><h3><span lang="zh-Hant">東灣講堂：稅務講座</span><span lang="en">East Bay Talk: Taxes</span></h3><p><span lang="zh-Hant">在教會禮拜堂，請專業講師說明</span><span lang="en">With a professional speaker at the church sanctuary</span></p></div><span class="badge b-done"><span lang="zh-Hant">已結束</span><span lang="en">Past</span></span></div>
+      <div class="ev"><div class="cal"><b>9/27</b><small>2026</small></div><div><h3><span lang="zh-Hant">中秋團圓大聚會「秋來趣玩」</span><span lang="en">Moon Festival Family Day</span></h3><p>Pleasant Hill Teen Center</p></div><span class="badge b-done"><span lang="zh-Hant">已結束</span><span lang="en">Past</span></span></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- 加入會員 -->
+<div class="page" id="p-join">
+  <div class="page-hero"><div class="wrap"><div class="crumb"><span lang="zh-Hant">加入會員</span><span lang="en">MEMBERSHIP</span></div>
+    <h1><span lang="zh-Hant">歡迎回家</span><span lang="en">Welcome home</span></h1>
+    <p><span lang="zh-Hant">認同本會精神的朋友都歡迎加入。會費每年在年會收下一年度。</span><span lang="en">Everyone who shares our spirit is welcome. Dues are collected each year at the Annual Meeting.</span></p></div></div>
+  <section><div class="wrap">
+    <div class="plans">
+      <div class="plan"><h3><span lang="zh-Hant">單人會員</span><span lang="en">Individual</span></h3><div class="price">$30<small> / <span lang="zh-Hant">年</span><span lang="en">year</span></small></div>
+        <ul><li><span lang="zh-Hant">收到會員信與活動通知</span><span lang="en">Member emails and event notices</span></li><li><span lang="zh-Hant">活動會員價</span><span lang="en">Member pricing at events</span></li></ul></div>
+      <div class="plan hl"><h3><span lang="zh-Hant">家庭會員</span><span lang="en">Family</span></h3><div class="price">$50<small> / <span lang="zh-Hant">年</span><span lang="en">year</span></small></div>
+        <ul><li><span lang="zh-Hant">全家一起參加</span><span lang="en">The whole family is covered</span></li><li><span lang="zh-Hant">子女可申請 EBTA 獎學金</span><span lang="en">Children may apply for the EBTA Scholarship</span></li></ul></div>
+    </div>
+    <p class="note"><span lang="zh-Hant">以上是 2026 年度的會費；2027 年度由理事會確認後更新。</span><span lang="en">2026 dues shown. 2027 dues will be updated after board approval.</span></p>
+    <div class="steps">
+      <div class="step"><h3><span lang="zh-Hant">來信報名</span><span lang="en">Email us</span></h3><p><span lang="zh-Hant">寫信到 taa.ebta@gmail.com，留下姓名與聯絡方式。</span><span lang="en">Write to taa.ebta@gmail.com with your name and contact.</span></p></div>
+      <div class="step"><h3><span lang="zh-Hant">繳會費</span><span lang="en">Pay dues</span></h3><p><span lang="zh-Hant">Zelle、支票或現金都可以，帳號與抬頭我們會回信告訴您。</span><span lang="en">Zelle, check or cash. We will reply with the details.</span></p></div>
+      <div class="step"><h3><span lang="zh-Hant">收到會員信</span><span lang="en">Get updates</span></h3><p><span lang="zh-Hant">之後每場活動都會先寄信通知您。</span><span lang="en">You will hear about every event first.</span></p></div>
+    </div>
+    <div style="margin-top:40px"><a class="btn btn-green" href="mailto:taa.ebta@gmail.com"><span lang="zh-Hant">寫信報名入會</span><span lang="en">Email to join</span></a></div>
+  </div></section>
+</div>
+
+<!-- 獎學金 -->
+<div class="page" id="p-scholarship">
+  <div class="page-hero"><div class="wrap"><div class="crumb"><span lang="zh-Hant">獎學金</span><span lang="en">SCHOLARSHIP</span></div>
+    <h1><span lang="zh-Hant">EBTA 獎學金</span><span lang="en">EBTA Scholarship</span></h1>
+    <p><span lang="zh-Hant">給會員子女的高中應屆畢業生。另有劉光道獎學金，於年中聚會頒發。</span><span lang="en">For graduating high school seniors from member families. The Liu Kuang-Dao Scholarship is presented at the Mid-year Gathering.</span></p></div></div>
+  <section><div class="wrap">
+    <div class="sec-head"><h2><span lang="zh-Hant">2026 年申請條件</span><span lang="en">2026 Eligibility</span></h2><p><span lang="zh-Hant">每年條件以當年簡章為準。</span><span lang="en">Each year's guidelines apply.</span></p></div>
+    <ul class="checks">
+      <li><span lang="zh-Hant">高中應屆畢業生（12 年級）</span><span lang="en">High school senior (Grade 12)</span></li>
+      <li><span lang="zh-Hant">GPA 3.0 以上</span><span lang="en">GPA 3.0 or higher</span></li>
+      <li><span lang="zh-Hant">志工服務至少 100 小時</span><span lang="en">At least 100 volunteer hours</span></li>
+      <li><span lang="zh-Hant">會員子女，近兩年有繳會費</span><span lang="en">Child of a member with dues paid in the past two years</span></li>
+      <li><span lang="zh-Hant">讀書心得，2026 年指定書目 Island X</span><span lang="en">Reading reflection on Island X (2026 book)</span></li>
+      <li><span lang="zh-Hant">審議委員面試</span><span lang="en">Interview with the committee</span></li>
+    </ul>
+    <div class="sec-head" style="margin-top:64px"><h2><span lang="zh-Hant">一年的時程</span><span lang="en">Timeline</span></h2></div>
+    <div class="timeline">
+      <div><b><span lang="zh-Hant">9 月</span><span lang="en">September</span></b><span><span lang="zh-Hant">開放申請</span><span lang="en">Applications open</span></span></div>
+      <div><b><span lang="zh-Hant">10 月中</span><span lang="en">Mid-October</span></b><span><span lang="zh-Hant">截止收件</span><span lang="en">Deadline</span></span></div>
+      <div><b><span lang="zh-Hant">11 月</span><span lang="en">November</span></b><span><span lang="zh-Hant">審件與面試</span><span lang="en">Review and interview</span></span></div>
+      <div><b><span lang="zh-Hant">12 月</span><span lang="en">December</span></b><span><span lang="zh-Hant">年會頒獎</span><span lang="en">Award at Annual Meeting</span></span></div>
+    </div>
+    <div class="sec-head" style="margin-top:64px"><h2><span lang="zh-Hant">歷屆得主</span><span lang="en">Past Recipients</span></h2></div>
+    <div class="winner" style="max-width:640px">
+      <div class="row"><div><small>2026</small><br><b>蔡嘉辰 Travis Tsai</b></div><small>College Park High School</small></div>
+      <div class="row"><div><small>2025</small><br><b>陳偉明 Kaden Chen</b></div><small></small></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- 關於我們 -->
+<div class="page" id="p-about">
+  <div class="page-hero"><div class="wrap"><div class="crumb"><span lang="zh-Hant">關於我們</span><span lang="en">ABOUT</span></div>
+    <h1><span lang="zh-Hant">從柏克萊開始的一個家</span><span lang="en">A home that began in Berkeley</span></h1>
+    <p><span lang="zh-Hant">東灣台灣同鄉會 1973 年成立，源自柏克萊一群台灣留學生。在最不容易的年代，仍有人站出來當會長、替台灣說話。</span><span lang="en">Founded in 1973 by Taiwanese students at Berkeley, at a time when standing up for Taiwan took courage.</span></p></div></div>
+  <section><div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>1973</b><span><span lang="zh-Hant">成立</span><span lang="en">Founded</span></span></div>
+      <div class="fact"><b>50+</b><span><span lang="zh-Hant">年，一任一任傳下來</span><span lang="en">years and counting</span></span></div>
+      <div class="fact"><b>501(c)(3)</b><span><span lang="zh-Hant">非營利組織，捐款可抵稅</span><span lang="en">Nonprofit, donations tax-deductible</span></span></div>
+    </div>
+  </div></section>
+  <section class="bg-cream"><div class="wrap">
+    <div class="sec-head"><h2><span lang="zh-Hant">2027 理事會</span><span lang="en">2027 Board</span></h2></div>
+    <div class="board">
+      <div class="member"><small><span lang="zh-Hant">會長</span><span lang="en">President</span></small><b>謝俊甫</b><span>Jeff Hsieh</span></div>
+      <div class="member"><small><span lang="zh-Hant">秘書長</span><span lang="en">Secretary General</span></small><b>謝雅莉</b><span>Julia Hsieh</span></div>
+      <div class="member"><small><span lang="zh-Hant">財務長</span><span lang="en">Treasurer</span></small><b>梅懿珍</b><span>Mei</span></div>
+      <div class="member"><small><span lang="zh-Hant">活動理事</span><span lang="en">Events</span></small><b>郭瑤君</b><span>Sammi Kuo</span></div>
+      <div class="member"><small><span lang="zh-Hant">關懷理事</span><span lang="en">Care</span></small><b>簡詩怡</b><span>Sherry Chien</span></div>
+      <div class="member"><small><span lang="zh-Hant">公關理事</span><span lang="en">Public Relations</span></small><b>陳理時</b><span>Lee Cheng</span></div>
+      <div class="member"><small><span lang="zh-Hant">教會理事</span><span lang="en">Church Liaison</span></small><b>蔡仁斌</b><span>Vincent Tsai</span></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- 捐款 -->
+<div class="page" id="p-give">
+  <div class="page-hero"><div class="wrap"><div class="crumb"><span lang="zh-Hant">捐款支持</span><span lang="en">GIVE</span></div>
+    <h1><span lang="zh-Hant">您的支持，讓這個家走得更遠</span><span lang="en">Your support keeps this home going</span></h1>
+    <p><span lang="zh-Hant">本會是 501(c)(3) 非營利組織，捐款可抵稅。捐款用在活動、講堂與獎學金。</span><span lang="en">EBTA is a 501(c)(3) nonprofit. Gifts are tax-deductible and support events, talks and scholarships.</span></p></div></div>
+  <section><div class="wrap">
+    <div class="give">
+      <div class="card"><h3><span lang="zh-Hant">支票</span><span lang="en">Check</span></h3><p><span lang="zh-Hant">抬頭寫 EBTA，寄到 PO Box 1335, Danville, CA 94526。</span><span lang="en">Payable to EBTA, mail to PO Box 1335, Danville, CA 94526.</span></p></div>
+      <div class="card"><h3>Zelle</h3><p><span lang="zh-Hant">來信 taa.ebta@gmail.com 索取帳號。</span><span lang="en">Email taa.ebta@gmail.com for details.</span></p></div>
+      <div class="card"><h3><span lang="zh-Hant">指定獎學金</span><span lang="en">Scholarship gifts</span></h3><p><span lang="zh-Hant">想指定給獎學金，請在支票或來信註明。</span><span lang="en">Note "Scholarship" on your check or email.</span></p></div>
+    </div>
+    <p class="note"><span lang="zh-Hant">捐款芳名錄每年在年會節目單刊出。</span><span lang="en">Donors are recognized in the Annual Meeting program each year.</span></p>
+  </div></section>
+</div>
+</main>
+
+<div class="tile" aria-hidden="true"></div>
+<footer>
+  <div class="wrap foot">
+    <div><h4>東灣台灣同鄉會<br><span style="font-size:15px;font-weight:400">East Bay Taiwanese Association</span></h4>
+      <p style="margin:0"><span lang="zh-Hant">1973 年成立，501(c)(3) 非營利組織</span><span lang="en">Since 1973. A 501(c)(3) nonprofit.</span></p></div>
+    <div><h4><span lang="zh-Hant">聯絡我們</span><span lang="en">Contact</span></h4>
+      <ul><li><a href="mailto:taa.ebta@gmail.com">taa.ebta@gmail.com</a></li><li>PO Box 1335</li><li>Danville, CA 94526</li></ul></div>
+    <div><h4><span lang="zh-Hant">網站</span><span lang="en">Site</span></h4>
+      <ul><li><a href="#events" data-go="events"><span lang="zh-Hant">活動</span><span lang="en">Events</span></a></li><li><a href="#join" data-go="join"><span lang="zh-Hant">加入會員</span><span lang="en">Membership</span></a></li><li><a href="#scholarship" data-go="scholarship"><span lang="zh-Hant">獎學金</span><span lang="en">Scholarship</span></a></li><li><a href="#give" data-go="give"><span lang="zh-Hant">捐款支持</span><span lang="en">Give</span></a></li></ul></div>
+  </div>
+  <div class="wrap copy">© 2026 East Bay Taiwanese Association</div>
+</footer>
+
+<script>
+const pages=['home','events','join','scholarship','about','give'];
+function show(id){
+  if(!pages.includes(id)) id='home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+  document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.go===id));
+  nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+const nav=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn');
+menuBtn.onclick=()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)};
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+function setLang(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l==='en'?'en':'zh-Hant';
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));try{localStorage.setItem('ebta-lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+try{const s=localStorage.getItem('ebta-lang');if(s)setLang(s)}catch(e){}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('[data-list]').forEach(l=>l.hidden=l.dataset.list!==b.dataset.tab)});
+</script>
+</body>
+</html>
